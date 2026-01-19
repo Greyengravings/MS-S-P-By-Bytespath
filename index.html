@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Startup MSP & MSSP Pricing | Bytespath Solutions LLP</title>
+
+<style>
+:root {
+  --purple: #8c52ff;
+  --black: #0B0B0F;
+  --card-black: #12121A;
+  --gray: #9CA3AF;
+  --light-gray: #E5E7EB;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at top, #1a1440 0%, var(--black) 40%);
+  color: #ffffff;
+}
+
+/* ---------- Animations ---------- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.8s ease;
+}
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Header ---------- */
+header {
+  padding: 80px 20px 70px;
+  text-align: center;
+  max-width: 900px;
+  margin: auto;
+}
+
+header img {
+  width: 180px;
+  margin-bottom: 24px;
+  animation: pop 0.9s ease forwards;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+header h1 {
+  font-size: 44px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+header h1 span {
+  color: var(--purple);
+}
+
+header p {
+  font-size: 18px;
+  color: var(--gray);
+  max-width: 720px;
+  margin: auto;
+}
+
+/* ---------- Pricing Section ---------- */
+.pricing {
+  padding: 70px 20px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: auto;
+  align-items: start;
+}
+
+.card {
+  background: linear-gradient(180deg, #151522, var(--card-black));
+  border-radius: 35px;
+  padding: 36px 28px;
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 70px rgba(106,53,255,0.25);
+  border-color: rgba(106,53,255,0.6);
+}
+
+.card.featured {
+  border: 1px solid var(--purple);
+  box-shadow: 0 0 0 1px rgba(106,53,255,0.35);
+  position: relative;
+}
+
+.bookmark {
+  position: absolute;
+  top: 0;
+  right: 30px;
+  background: var(--purple);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 8px;
+  border-radius: 0 0 8px 8px;
+  transform: translateY(0);
+}
+
+.plan {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.price {
+  font-size: 38px;
+  font-weight: 700;
+  margin: 18px 0 6px;
+}
+
+.price span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray);
+}
+
+.tagline {
+  color: var(--gray);
+  font-size: 15px;
+  margin-bottom: 26px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+}
+
+.features li {
+  padding: 8px 0;
+  font-size: 15px;
+  color: #E5E7EB;
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.cta a {
+  display: inline-block;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, var(--purple), #8b6cff);
+  color: #ffffff;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+}
+
+.cta a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(106,53,255,0.45);
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #E5E7EB;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 4px;
+  text-align: left;
+}
+
+.dropdown-toggle:hover,
+.dropdown-toggle.active {
+  color: var(--purple);
+}
+
+.dropdown-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-toggle.active svg {
+  transform: rotate(180deg);
+}
+
+.features-expanded {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  width: 100%;
+}
+
+.features-expanded.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.features-expanded li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #E5E7EB;
+}
+
+.features-expanded li svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--purple);
+  flex-shrink: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  padding: 90px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.faq h2 {
+  font-size: 32px;
+  margin-bottom: 34px;
+}
+
+.faq-item {
+  margin-bottom: 26px;
+}
+
+.faq-item h4 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--gray);
+  font-size: 15px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 50px 20px;
+  background: #07070B;
+  text-align: center;
+  font-size: 14px;
+  color: #9CA3AF;
+}
+
+footer a {
+  color: var(--purple);
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+footer span {
+  color: var(--purple);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  header h1 {
+    font-size: 34px;
+  }
+}
+
+/* ---------- Floating Chatbot ---------- */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--purple), #8b6cff);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(106, 53, 255, 0.4);
+  z-index: 9999;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chatbot-toggle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 40px rgba(106, 53, 255, 0.55);
+}
+
+.chatbot-toggle svg {
+  width: 28px;
+  height: 28px;
+  fill: white;
+}
+
+.chatbot-window {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 380px;
+  max-width: calc(100vw - 48px);
+  max-height: 500px;
+  background: #1a1a2e;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chatbot-window.open {
+  display: flex;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chatbot-header {
+  background: linear-gradient(135deg, var(--purple), #7c4dff);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chatbot-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+}
+
+.chatbot-header .close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.chatbot-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.chatbot-header .close-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: white;
+}
+
+.chatbot-body {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 380px;
+}
+
+.chatbot-intro {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.chatbot-intro p {
+  color: var(--gray);
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #E5E7EB;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-family: inherit;
+}
+
+.faq-item-btn:hover {
+  background: rgba(106, 53, 255, 0.15);
+  border-color: rgba(106, 53, 255, 0.3);
+}
+
+.faq-item-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--purple);
+  flex-shrink: 0;
+}
+
+.chatbot-answer {
+  background: rgba(106, 53, 255, 0.1);
+  border: 1px solid rgba(106, 53, 255, 0.2);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.chatbot-answer strong {
+  display: block;
+  color: var(--purple);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.chatbot-answer p {
+  margin: 0;
+  color: #E5E7EB;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--purple);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.back-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--purple);
+}
+
+@media (max-width: 480px) {
+  .chatbot-window {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: 80px;
+  }
+  
+  .chatbot-toggle {
+    width: 52px;
+    height: 52px;
+    bottom: 16px;
+    right: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="fade-up">
+  <img src="https://bytespath.in/assets/img/Bytespath.png" alt="Bytespath Solutions LLP">
+  <h1>Startup-Ready <span>MSP & MSSP</span> Pricing</h1>
+  <p>
+    Enterprise-grade IT & cybersecurity services built for Indian startups.
+    Secure your operations without hiring in-house teams.
+  </p>
+</header>
+
+<section class="pricing">
+  <div class="pricing-grid">
+
+<div class="card fade-up">
+      <div class="plan">Essentials</div>
+      <div class="price">₹1,099 <span>/ user / month</span></div>
+      <div class="tagline">For early-stage & bootstrapped teams</div>
+      <ul class="features">
+        <li>IT helpdesk & remote support</li>
+        <li>OS patching & updates</li>
+        <li>Antivirus & backup monitoring</li>
+        <li>Email & workspace support</li>
+        <li>Basic asset tracking</li>
+      </ul>
+      <div class="cta">
+        <a href="https://bytespath.in/contact-us">Get Started</a>
+      </div>
+    </div>
+
+<div class="card featured fade-up">
+      <div class="bookmark">Great Choice</div>
+      <div class="plan">Growth</div>
+      <div class="price">₹1,999 <span>/ user / month</span></div>
+      <div class="tagline">Operate smart, scale securely</div>
+      <ul class="features">
+        <li>Centralized device management (MDM)</li>
+        <li>Advanced endpoint security (EDR)</li>
+        <li>User onboarding & offboarding</li>
+        <li>Quarterly vulnerability scans</li>
+         <button class="dropdown-toggle" onclick="toggleFeatures('growth')" aria-label="Show all features">
+        <span>Everything including services from Essentials package</span>
+        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+       </button>
+       <ul class="features-expanded" id="growth-features">
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>IT helpdesk & remote support</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>OS patching & updates</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Antivirus & backup monitoring</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Email & workspace support</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Basic asset tracking</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Centralized device management (MDM)</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Advanced endpoint security (EDR)</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>User onboarding & offboarding</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Quarterly vulnerability scans</li>
+       </ul>
+       </ul>
+      <div class="cta">
+        <a href="https://bytespath.in/contact-us">Get Started</a>
+      </div>
+    </div>
+
+    <div class="card fade-up">
+      <div class="plan">Founder Club</div>
+      <div class="price">₹2,499 <span>/ user / month</span></div>
+      <div class="tagline">Investor & enterprise-ready security</div>
+      <ul class="features">
+        <li>SOC-assisted security monitoring</li>
+        <li>Incident response support</li>
+        <li>Compliance readiness (ISO / SOC-2 starter)</li>
+        <li>Disaster recovery planning</li>
+        <button class="dropdown-toggle" onclick="toggleFeatures('founder')" aria-label="Show all features">
+        <span>Everything including services from Growth package</span>
+        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+      </button>
+      <ul class="features-expanded" id="founder-features">
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>IT helpdesk & remote support</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>OS patching & updates</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Antivirus & backup monitoring</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Email & workspace support</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Basic asset tracking</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Centralized device management (MDM)</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Advanced endpoint security (EDR)</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>User onboarding & offboarding</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Quarterly vulnerability scans</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>SOC-assisted security monitoring</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Incident response support</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Compliance readiness (ISO / SOC-2 starter)</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Disaster recovery planning</li>
+      </ul>
+      </ul>
+      <div class="cta">
+        <a href="https://bytespath.in/contact-us">Get Started</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ==== New "Know More About Bytespath" Section ==== -->
+<section class="know-more" style="background:#0A0A11; padding:80px 20px; text-align:center; color:#E5E7EB;">
+  <img src="https://bytespath.in/assets/img/Bytespath.png" alt="Bytespath Solutions LLP" style="width:120px; margin-bottom:24px;">
+  <h2 style="color:var(--purple); font-size:32px; margin-bottom:12px;">Know More About Bytespath</h2>
+  <p style="font-size:16px; max-width:700px; margin:auto auto 28px; color:var(--gray); line-height:1.7;">
+    Bytespath Solutions LLP is a strategic technology partner focused on delivering secure, resilient, and scalable IT solutions. We help startups and enterprises with MSP/MSSP services, digital transformation, AI consulting, and managed technology support. Our team of certified experts ensures your business stays protected and ahead of the curve.
+  </p>
+  <div style="margin-top:32px;">
+    <a href="https://bytespath.in" target="_blank" 
+       style="padding:14px 28px; background:#000000; color:var(--purple); border:2px solid var(--purple); border-radius:50px; text-decoration:none; font-weight:700; font-size:16px;"
+       onmouseover="this.style.background='var(--purple)'; this.style.color='white';"
+       onmouseout="this.style.background='#000000'; this.style.color='var(--purple)';">
+      Visit Bytespath.in
+    </a>
+  </div>
+</section>
+
+<!-- ==== Updated Footer ==== -->
+<footer style="padding:50px 20px; background:#07070B; color:#9CA3AF; text-align:center; font-size:14px;">
+  
+  <!-- Footer Top -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; max-width: 1100px; margin: 0 auto 30px;">
+    
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h4 style="font-size: 1rem; font-weight: 600; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;">Contact Us</h4>
+      <p style="margin: 0; line-height: 1.7; font-size: 0.85rem;">
+        <strong>Email:</strong> <a href="mailto:info@bytespath.in" style="color: #c4b5fd; text-decoration: none;">info@bytespath.in</a><br>
+        <strong>IN Office:</strong> Kautilya Bhawan-2, BKC, G Block BKC, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra 400051<br>
+        <strong>USA Office:</strong> 5900 Balcones Drive STE 100, Austin, TX 78731<br>
+      </p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h4 style="font-size: 1rem; font-weight: 600; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;">Help & Support</h4>
+      <p style="margin: 0; line-height: 1.7; font-size: 0.85rem;">
+        <a href="#" style="color: #c4b5fd; text-decoration: none;">FAQs</a><br>
+        <a href="https://bytespath.in/" style="color: #c4b5fd; text-decoration: none;">Support Center</a><br>
+      </p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h4 style="font-size: 1rem; font-weight: 600; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;">Quick Links</h4>
+      <p style="margin: 0; line-height: 1.7; font-size: 0.85rem;">
+        <a href="#" style="color: #c4b5fd; text-decoration: none;">Home</a><br>
+        <a href="#speakers" style="color: #c4b5fd; text-decoration: none;">Speakers</a><br>
+        <a href="#schedule" style="color: #c4b5fd; text-decoration: none;">Schedule</a><br>
+        <a href="#footer" style="color: #c4b5fd; text-decoration: none;">Contact</a>
+      </p>
+    </div>
+    
+  </div>
+
+  <!-- Footer Bottom -->
+  <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.85rem;">
+    <div>© 2026 Bytespath Solutions LLP.</div>
+    <div style="display: flex; gap: 20px;">
+      <a href="#home" style="color: #c4b5fd; text-decoration: none;">Back to top</a>
+      <a href="#" style="color: #c4b5fd; text-decoration: none;">Code of Conduct</a>
+      <a href="#" style="color: #c4b5fd; text-decoration: none;">Privacy Policy</a>
+      <a href="#" style="color: #c4b5fd; text-decoration: none;">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Chatbot -->
+<div class="chatbot-toggle" title="Buyer FAQs">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+</div>
+
+<div class="chatbot-window">
+  <div class="chatbot-header">
+    <h3>Buyer FAQs</h3>
+    <button class="close-btn" aria-label="Close chat">
+      <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+  <div class="chatbot-body">
+    <button class="back-btn" style="display:none;" aria-label="Back to questions">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Back to questions
+    </button>
+    <div class="chatbot-intro">
+      <p>Click a question below to get instant answers:</p>
+    </div>
+    <div class="faq-list">
+      <button class="faq-item-btn" aria-label="Is there a long-term lock-in">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+        Is there a long-term lock-in?
+      </button>
+      <button class="faq-item-btn" aria-label="Is this cheaper than hiring">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+        Is this cheaper than hiring?
+      </button>
+      <button class="faq-item-btn" aria-label="Can we upgrade as we grow">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+        Can we upgrade as we grow?
+      </button>
+      <button class="faq-item-btn" aria-label="What's included in the pricing">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+        What's included in the pricing?
+      </button>
+      <button class="faq-item-btn" aria-label="How do I get started">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+        How do I get started?
+      </button>
+      <button class="faq-item-btn" aria-label="Do you offer support in Hindi">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+        Do you offer support in Hindi?
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Chatbot functionality
+const chatbotToggle = document.querySelector('.chatbot-toggle');
+const chatbotWindow = document.querySelector('.chatbot-window');
+const backBtn = document.querySelector('.back-btn');
+
+if (chatbotToggle && chatbotWindow) {
+  chatbotToggle.addEventListener('click', () => {
+    chatbotWindow.classList.add('open');
+  });
+
+  document.querySelector('.close-btn').addEventListener('click', () => {
+    chatbotWindow.classList.remove('open');
+  });
+}
+
+const faqs = [
+  {
+    question: 'Is there a long-term lock-in?',
+    answer: 'No. We offer flexible monthly or quarterly billing options. You can cancel or change your plan anytime without penalties.'
+  },
+  {
+    question: 'Is this cheaper than hiring?',
+    answer: 'Yes. One junior IT hire costs ₹35k–₹50k/month plus benefits. Our plans start at ₹1,099/user/month with a full team of experts included.'
+  },
+  {
+    question: 'Can we upgrade as we grow?',
+    answer: 'Absolutely! Our plans scale seamlessly with your headcount. Simply contact us and we\'ll adjust your plan to fit your needs.'
+  },
+  {
+    question: 'What\'s included in the pricing?',
+    answer: 'All plans include helpdesk support, monitoring, and patching. Higher tiers add EDR, MDM, SOC monitoring, compliance support, and incident response.'
+  },
+  {
+    question: 'How do I get started?',
+    answer: 'Click "Get Started" on any plan or email us at info@bytespath.in. Our team will reach out within 24 hours to set up your onboarding.'
+  },
+  {
+    question: 'Do you offer support in Hindi?',
+    answer: 'Yes! We offer support in both English and Hindi to better serve your team.'
+  }
+];
+
+// FAQ button click handlers
+document.querySelectorAll('.faq-item-btn').forEach((btn, index) => {
+  btn.addEventListener('click', () => {
+    showAnswer(faqs[index]);
+  });
+});
+
+function showAnswer(faq) {
+  const faqList = document.querySelector('.faq-list');
+  const chatBody = document.querySelector('.chatbot-body');
+  
+  faqList.style.display = 'none';
+  backBtn.style.display = 'flex';
+  
+  chatBody.innerHTML = `
+    <button class="back-btn" aria-label="Back to questions">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Back to questions
+    </button>
+    <div class="chatbot-intro">
+      <p>Here's your answer:</p>
+    </div>
+    <div class="chatbot-answer">
+      <strong>${faq.question}</strong>
+      <p>${faq.answer}</p>
+    </div>
+  `;
+  
+  // Re-attach back button event
+  document.querySelector('.back-btn').addEventListener('click', () => {
+    resetChat();
+  });
+}
+
+function resetChat() {
+  const chatBody = document.querySelector('.chatbot-body');
+  const backBtn = document.querySelector('.back-btn');
+  
+  chatBody.innerHTML = `
+    <button class="back-btn" style="display:none;" aria-label="Back to questions">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Back to questions
+    </button>
+    <div class="chatbot-intro">
+      <p>Click a question below to get instant answers:</p>
+    </div>
+    <div class="faq-list">
+      ${faqs.map((faq, i) => `
+        <button class="faq-item-btn" aria-label="${faq.question.replace(/'/g, "\\'")}">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+          ${faq.question}
+        </button>
+      `).join('')}
+    </div>
+  `;
+  
+  // Re-attach FAQ button events
+  document.querySelectorAll('.faq-item-btn').forEach((btn, index) => {
+    btn.addEventListener('click', () => {
+      showAnswer(faqs[index]);
+    });
+  });
+}
+
+// Back button event
+backBtn.addEventListener('click', () => {
+  resetChat();
+});
+
+// Feature dropdown functionality
+function toggleFeatures(cardType) {
+  const featuresExpanded = document.getElementById(cardType + '-features');
+  const dropdownToggle = featuresExpanded.previousElementSibling;
+  
+  featuresExpanded.classList.toggle('show');
+  dropdownToggle.classList.toggle('active');
+}
+</script>
+
+</body>
+</html>
